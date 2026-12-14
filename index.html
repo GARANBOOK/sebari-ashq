@@ -474,4 +474,118 @@
     <defs>
       <radialGradient id="glowCenter" cx="50%" cy="56%" r="42%">
         <stop offset="0%" stop-color="#7c1d18" stop-opacity="0.55" />
-        <stop offset="55%" stop-color="#291213" stop-opacity="
+        <stop offset="55%" stop-color="#291213" stop-opacity="0.25" />
+        <stop offset="100%" stop-color="#0b0c0e" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="titleMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d6d9de" />
+        <stop offset="50%" stop-color="#9aa1ab" />
+        <stop offset="100%" stop-color="#6f7682" />
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="1600" fill="#101215" />
+    <rect x="210" y="135" width="780" height="1330" rx="18" fill="#14161a" stroke="#252930" stroke-width="4" />
+    <rect x="945" y="135" width="45" height="1330" rx="8" fill="#0c0d10" opacity="0.65" />
+    <ellipse cx="600" cy="890" rx="340" ry="420" fill="url(#glowCenter)" />
+    <path d="M350 610 Q420 560 460 660 T560 720" fill="none" stroke="#474c54" stroke-width="3" opacity="0.28" />
+    <path d="M770 540 Q710 620 740 710 T670 830" fill="none" stroke="#474c54" stroke-width="3" opacity="0.28" />
+    <text x="580" y="420" text-anchor="middle" fill="url(#titleMetal)" font-size="112" font-weight="700">سێبەری عەشق</text>
+    <!-- سێبەری دوو کەس -->
+    <g fill="#07080a" opacity="0.92">
+      <circle cx="545" cy="705" r="42" />
+      <path d="M475 765 Q545 735 615 775 L635 1095 L455 1095 Z" />
+      <circle cx="660" cy="752" r="35" />
+      <path d="M605 795 Q665 785 715 845 L735 1110 L585 1110 Z" />
+      <path d="M565 795 Q625 765 655 775" stroke="#07080a" stroke-width="24" stroke-linecap="round" fill="none" />
+      <path d="M515 815 Q575 845 635 815" stroke="#07080a" stroke-width="22" stroke-linecap="round" fill="none" />
+    </g>
+    <!-- گوڵەباخ و گەڵا -->
+    <g stroke="#2a2d33" stroke-width="5" fill="none" opacity="0.65">
+      <path d="M845 760 C820 650 865 560 890 480" />
+      <ellipse cx="835" cy="640" rx="28" ry="11" transform="rotate(-25 835 640)" fill="#1d2025" />
+      <ellipse cx="875" cy="575" rx="26" ry="10" transform="rotate(20 875 575)" fill="#1d2025" />
+      <circle cx="890" cy="470" r="46" fill="#1b1e23" />
+    </g>
+    <g stroke="#5c1614" stroke-width="5" fill="none">
+      <path d="M775 1145 C750 1010 770 905 795 820" />
+      <path d="M768 1030 C725 1015 705 1035 725 1055 C745 1065 765 1045 768 1030 Z" fill="#4a1110" />
+      <path d="M782 940 C825 925 845 945 825 965 C805 975 785 955 782 940 Z" fill="#4a1110" />
+    </g>
+    <g transform="translate(795, 805)">
+      <circle cx="0" cy="0" r="54" fill="#6d1614" />
+      <path d="M-42 -12 C-45 -48 8 -62 34 -34 C54 -12 42 32 8 44 C-26 54 -48 22 -42 -12 Z" fill="#8d1b18" />
+      <path d="M-22 -8 C-24 -32 6 -40 22 -22 C34 -8 24 20 4 26 C-16 32 -26 12 -22 -8 Z" fill="#520e0d" />
+    </g>
+    <!-- پەڕی گوڵ -->
+    <ellipse cx="430" cy="1135" rx="14" ry="7" transform="rotate(-20 430 1135)" fill="#7d1715" opacity="0.8" />
+    <ellipse cx="485" cy="1152" rx="16" ry="8" transform="rotate(15 485 1152)" fill="#5c1211" opacity="0.85" />
+    <ellipse cx="675" cy="1148" rx="15" ry="7" transform="rotate(-12 675 1148)" fill="#871917" opacity="0.8" />
+    <ellipse cx="730" cy="1162" rx="13" ry="6" transform="rotate(24 730 1162)" fill="#631312" opacity="0.85" />
+    <text x="580" y="1320" text-anchor="middle" fill="#b8bec8" font-size="44" font-weight="600" letter-spacing="2">Hozan Taher</text>
+  </svg>
+
+  <div class="bg-cover-layer" id="bg-cover-layer" aria-hidden="true"></div>
+  <div class="bg-tint-layer" aria-hidden="true"></div>
+
+  <div class="yt-hidden-holder" aria-hidden="true">
+    <div id="yt-music-player"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">سێبەری عەشق</div>
+    <div class="tools">
+      <button class="tool-btn" id="music-toggle" type="button">موزیک: کارپێکردن</button>
+      <label class="slider-control" for="blur-slider">
+        <span>بلوور</span>
+        <input id="blur-slider" type="range" min="0" max="28" step="1" value="4" />
+        <span id="blur-val">4px</span>
+      </label>
+      <label class="slider-control" for="opacity-slider">
+        <span>کاڵی باگراوند</span>
+        <input id="opacity-slider" type="range" min="10" max="95" step="5" value="65" />
+        <span id="opacity-val">65%</span>
+      </label>
+      <button class="tool-btn" id="bg-toggle" type="button">شاردنەوەی بەرگ</button>
+      <button class="tool-btn" id="mode-toggle" type="button">دۆخی ڕووناک</button>
+      <button class="tool-btn" id="font-dec" type="button">A-</button>
+      <button class="tool-btn" id="font-inc" type="button">A+</button>
+      <button class="tool-btn" id="theme-toggle" type="button">گۆڕینی تێکەڵەی ڕەنگ</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="toc-box">
+      <h2>پێڕستی لاپەڕەکان</h2>
+      <div id="toc"></div>
+    </aside>
+
+    <section class="book-stage">
+      <div class="book-frame" id="book-frame">
+        <article class="book-page">
+          <div class="page-turn-content" id="page-turn-content">
+            <div class="page-header">
+              <span>سێبەری عەشق</span>
+              <span id="running-title">سێبەری عەشق</span>
+            </div>
+            <div id="page-content"></div>
+          </div>
+
+          <div class="page-footer">
+            <button class="page-btn" id="prev-btn" type="button" disabled>لاپەڕەی پێشوو</button>
+            <span class="page-num" id="page-num">بەخێرهاتن</span>
+            <button class="page-btn" id="next-btn" type="button">لاپەڕەی دواتر</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        mode: "garan_book_mode_v1",
+        fontSize: "garan_book_font_rem_v1",
+        blur: "garan_book_bg_blur_v1",
+        opacity: "garan_book_bg_opacity_v1",
+        bgVisible: "garan_book_bg_visible_v1",
+        prefaceOpacity: "garan_
