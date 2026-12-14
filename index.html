@@ -179,15 +179,28 @@
       border-color: var(--accent-bg);
     }
 
-    .yt-hidden-holder {
+    .yt-holder {
       position: fixed;
-      width: 1px;
-      height: 1px;
+      bottom: 10px;
+      left: 10px;
+      z-index: 50;
+      width: 240px;
+      height: 135px;
+      border-radius: 10px;
       overflow: hidden;
-      opacity: 0;
-      pointer-events: none;
-      bottom: 0;
-      right: 0;
+      border: 1px solid var(--thin-border);
+      background: #000;
+      display: none;
+    }
+
+    .yt-holder.visible {
+      display: block;
+    }
+
+    .yt-holder iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     .layout {
@@ -490,7 +503,6 @@
     <path d="M350 610 Q420 560 460 660 T560 720" fill="none" stroke="#474c54" stroke-width="3" opacity="0.28" />
     <path d="M770 540 Q710 620 740 710 T670 830" fill="none" stroke="#474c54" stroke-width="3" opacity="0.28" />
     <text x="580" y="420" text-anchor="middle" fill="url(#titleMetal)" font-size="112" font-weight="700">سێبەری عەشق</text>
-    <!-- سێبەری دوو کەس -->
     <g fill="#07080a" opacity="0.92">
       <circle cx="545" cy="705" r="42" />
       <path d="M475 765 Q545 735 615 775 L635 1095 L455 1095 Z" />
@@ -499,7 +511,6 @@
       <path d="M565 795 Q625 765 655 775" stroke="#07080a" stroke-width="24" stroke-linecap="round" fill="none" />
       <path d="M515 815 Q575 845 635 815" stroke="#07080a" stroke-width="22" stroke-linecap="round" fill="none" />
     </g>
-    <!-- گوڵەباخ و گەڵا -->
     <g stroke="#2a2d33" stroke-width="5" fill="none" opacity="0.65">
       <path d="M845 760 C820 650 865 560 890 480" />
       <ellipse cx="835" cy="640" rx="28" ry="11" transform="rotate(-25 835 640)" fill="#1d2025" />
@@ -516,7 +527,6 @@
       <path d="M-42 -12 C-45 -48 8 -62 34 -34 C54 -12 42 32 8 44 C-26 54 -48 22 -42 -12 Z" fill="#8d1b18" />
       <path d="M-22 -8 C-24 -32 6 -40 22 -22 C34 -8 24 20 4 26 C-16 32 -26 12 -22 -8 Z" fill="#520e0d" />
     </g>
-    <!-- پەڕی گوڵ -->
     <ellipse cx="430" cy="1135" rx="14" ry="7" transform="rotate(-20 430 1135)" fill="#7d1715" opacity="0.8" />
     <ellipse cx="485" cy="1152" rx="16" ry="8" transform="rotate(15 485 1152)" fill="#5c1211" opacity="0.85" />
     <ellipse cx="675" cy="1148" rx="15" ry="7" transform="rotate(-12 675 1148)" fill="#871917" opacity="0.8" />
@@ -527,8 +537,8 @@
   <div class="bg-cover-layer" id="bg-cover-layer" aria-hidden="true"></div>
   <div class="bg-tint-layer" aria-hidden="true"></div>
 
-  <div class="yt-hidden-holder" aria-hidden="true">
-    <div id="yt-music-player"></div>
+  <div class="yt-holder" id="yt-holder">
+    <iframe id="yt-frame" allow="autoplay; encrypted-media" allowfullscreen></iframe>
   </div>
 
   <header class="topbar">
@@ -588,4 +598,425 @@
         blur: "garan_book_bg_blur_v1",
         opacity: "garan_book_bg_opacity_v1",
         bgVisible: "garan_book_bg_visible_v1",
-        prefaceOpacity: "garan_
+        prefaceOpacity: "garan_book_preface_opacity_v1"
+      };
+
+      const pages = [
+        {
+          toc: "بەخێرهاتن",
+          label: "بەخێرهاتن",
+          title: "سێبەری عەشق",
+          paragraphs: [
+            "سپاس بۆ ئەوەی ئەم کتێبەت هەڵبژارد و بوویتە هاوڕێی ئەم گەشتە هێواش، دوورودرێژ و پڕ مانایا؛ لێرەوە دەچینە ناو سێبەری عەشق، لەو شوێنەی هەستەکان ڕووخساری خۆیان دەردەخەن و هەر لاپەڕەیەک درێژەی ڕاستەقینەی لاپەڕەی پێش خۆیەتی."
+          ]
+        },
+        {
+          toc: "پێشەکی",
+          label: "پێشەکی",
+          title: "سێبەری عەشق",
+          isPreface: true,
+          paragraphs: [
+            "سێبەری عەشق لەو ساتەوە دروست دەبێت کە مرۆڤ لە نێوان خەیاڵێکی گەرم و واقعیەتێکی سارددا دەوەستێت، و هەوڵ دەدات بزانێت چ هەستێک لە ناخیدا بە ئاگا هاتووە. لەم کتێبەدا، باسی دووڕوویی مرۆڤەکان، ماسکە جۆراوجۆرەکانی ژێر ناوی عەشق، و عەشقی ڕاستەقینەی پیاو لە ڕێگای گێڕانەوە و دیمەنی زیندووەوە دەهۆنرێنەوە و لاپەڕە بە لاپەڕە یەکتری تەواو دەکەن."
+          ],
+          author: "نووسەر: هۆزان تاهیر"
+        }
+      ];
+
+      const customOpeningPages = [
+        [
+          "سێبەری عەشق لەو کاتەوە دەست پێ دەکات کە هەستێک لە ناو دڵدا دروست دەبێت، بەڵام هێشتا ناو و ڕووخساری ئەو هەستە بە ڕوونی دیار نییە. زۆر جار وادەزانین کاتێک دڵمان دەکرێتەوە، ڕاستەوخۆ دەچینە ناو ڕووناکییەکی تەواو و بێگەرد، بەڵام لە ڕاستیدا لەگەڵ هەر هەستێکی قووڵدا سێبەرێکیش لە تەنیشتماندا لە دایک دەبێت. ئەم سێبەرە لە هیچ شوێنێکی دەرەوە نایەت؛ لە ناو یادەوەرییە کۆنەکان، ترسەکانی ڕابردوو، و ئەو چاوەڕوانییانەوە دێت کە لە بێدەنگیدا لە ناخماندا کۆ بوونەتەوە.",
+          "لە یەکەم ساتەکانی ئەم گەشتەدا، مرۆڤ لە نێوان دوو هەستدا دەوەستێت: هەستێک کە دەیەوێت نزیک ببێتەوە و بڕوا بکات، و هەستێک کە بە هێواشی لە دواوە دەوەستێت و دەپرسێت ئایا ئەم هەنگاوە سەلامەتە یان جارێکی تر دڵمان دەخاتە بەردەم تاقیکردنەوەیەکی قورس. سێبەری عەشق لێرەدا وەک سێبەرێکی ئارام دەردەکەوێت، بەڵام ئەو ئارامییە هێشتا جێگیر نییە، چونکە هەر کاتێک ڕووناکیی بیرکردنەوەکان بگۆڕێت، ئەم سێبەرەش درێژتر یان کورتتر دەبێتەوە.",
+          "ئەوەی لەم سەرەتایەدا جێ دەهێڵدرێت، تێگەیشتنێکی سەرەتاییە لەوەی کە عەشق کاتێک دەگاتە قووڵایی ڕۆح، هیچ کات بە تەنیایی نایەت؛ هەمیشە لەگەڵ خۆیدا سێبەرێک دەهێنێت کە پێویستی بە ناسینەوە و تێگەیشتن هەیە، نەک بە ترسان و خۆشاردنەوە."
+        ],
+        [
+          "کاتێک سێبەری عەشق بۆ یەکەمجار لە تەنیشت دڵماندا دەبینرێت، هێشتا وەک سێبەرێکی بێدەنگ و کز دەمێنێتەوە، بەڵام هەر کە کات بەسەر ئەو هەستەدا تێدەپەڕێت، ئەو بێدەنگییە وردە وردە شێوەیەکی تر وەردەگرێت. سێبەرەکە چیتر تەنها پاشکۆیەکی بێدەنگی هەستێک نییە؛ دەبێتە دەنگێکی شاراوە کە لە ناوەوە دەست دەکات بە پرسیارکردن لەو شتانەی بە ئاشکرا ناوێرین بڵێین. لەم قۆناغەدا، مرۆڤ هەست دەکات عەشق تەنها ئەو تیشکە گەرمە نییە کە لە یەکەم نیگا یان یەکەم نزیکبوونەوەدا هەستی پێ دەکرێت، بەڵکو ئەو قووڵاییەشە کە لە دوای هەستکردن بە بوونی سێبەرێک دروست دەبێت.",
+          "لە ناو گەڕانی ئەم ساتانەدا، سێبەری عەشق وەک ئەوەیە پەردەیەکی تەنک لە نێوان دوو جیهاندا هەڵبکات: جیهانی ئەوەی بە ڕووکەش پیشانی دەدەین کە هێمن و ئارامین، و جیهانی ناوەوە کە تێیدا هەزاران هەست و یادەوەری لە یەک کاتدا چاوەڕێن بە ئاگا بێنەوە. زۆر جار لەم ساتانەدا بیرمان دەچێت ئەوەی لە ناخماندا دەجوڵێت، هەمان ئەو شتەیە کە ڕێگەمان پێ داوە لەگەڵماندا بێت؛ چونکە هەر هەستێک کە دەرگای دڵی بۆ دەکەینەوە، لەگەڵ خۆیدا ئەو سێبەرانەش دەهێنێت کە لە ڕابردوودا لەسەر کەنارەکانی دڵمان خەوتبوون.",
+          "گەشەکردنی هەر هەستێک، هاوکات گەشەکردنی ئەو سێبەرانەشە کە لەگەڵیدا دێن. ئەگەر تەنها چاو لە ڕووناکییەکە ببڕین و سێبەرەکە فەرامۆش بکەین، لەوانەیە ڕۆژێک بێت سێبەرەکە ئەوەندە درێژ ببێتەوە کە نەزانین ئەم هەستە لە کوێوە بووە بە بار بەسەر دڵمانەوە."
+        ],
+        [
+          "کاتێک سێبەری عەشق لە ناو بیرکردنەوەکاندا جێگەی خۆی دەکاتەوە، هەست دەکەین کات لە دەوروبەرمان خاوتر دەبێتەوە و هەر دیمەنێک لە ژیاندا پۆشاکێکی تر لەبەر دەکات. ئەو شتانەی جاران بە سادەیی و بێ هیچ قورساییەک دەمانبینین، ئێستا لە ژێر ڕووناکی و سێبەری ئەم هەستەدا مانای نوێ پەیدا دەکەن. زۆر جار هەنگاوێکی بچووک یان نیگایەکی بێدەنگ، ئەوەندە سێبەر دروست دەکات کە دڵ بۆ ماوەیەکی درێژ لە نێوان سەرسامبوون و دوودڵیدا دەمێنێتەوە، وەک ئەوەی نەزانێت ئەم هەستە گەورەیە چۆن لە ناو دڵێکی ئەوەندە بچووکدا جێگەی بووەتەوە.",
+          "لە ناو سێبەری عەشقدا، مرۆڤ فێر دەبێت کە هەر هەستێکی قووڵ، ئاوێنەیەکە بۆ ئەو شتانەی لە خۆماندا هەن؛ هەندێک جار ئەوەی لە بەرامبەردا دەیبینین، درێژکراوەی ئەو خواست و خەیاڵانەیە کە لە ناوەوە هەڵمانگرتوون و هێشتا ناومان لێ نەناون. سێبەرەکە لێرەدا خەریکە سنووری نێوان «من» و «ئەو» کەمێک تەمومژاوی دەکات؛ بە شێوەیەک کە هەندێک کات نازانیت ئەم خەمە یان ئەم خۆشییە لە ناخی خۆتەوە هاتووە یان لەو هەوایەوە کە لە نێوانتاندا هەیە.",
+          "ئەم قۆناغە پڕە لە هەستی ناسک و چاوەڕوانیی بێدەنگ، بەڵام لە هەمان کاتدا پڕە لە تاقیکردنەوەی ڕاستگۆیی دڵ. سێبەری عەشق لێرەدا نە بە تەواوی ڕووناکە تا هەموو شتێک ئاشکرا بێت، و نە بە تەواوی تاریکیشە تا ڕێگە ون بکەین؛ لە نێوان دوو دۆخدا دەوەستێت و فێرمان دەکات کە تەنها بە هێمنی هەست بە بوونی خۆمان بکەین لە ناو ئەم گێژاوە هێواشەدا."
+        ],
+        [
+          "کاتێک مرۆڤ لە ناو سێبەری عەشقدا هەنگاو دەنێت، زوو یان درەنگ ڕووبەڕووی دیوێکی تر دەبێتەوە کە لە یەکەم نیگادا بە تەواوی شاراوەیە: دووڕوویی ئەو کەسانەی بە وشەی گەورە و بەڵێنی بریقەدار دێنە ژیانەوە، بەڵام لە ناخەوە هیچ پابەندییەکی ڕاستەقینەیان بەو هەستە نییە کە بانگەشەی بۆ دەکەن. ماسکی عەشقی درۆین زۆر جار ناسک و جوان دروست دەکرێت؛ بە قسەی نەرم و هەڵسوکەوتی کاتی، دڵی سادە و ڕاستگۆ فریو دەدات و وای لێ دەکات بڕوا بکات کە ئەوەی لە بەرامبەریدایە ڕووناکییە، لە کاتێکدا لە ڕاستیدا تەنها سێبەرێکی کاتییە کە بە گۆڕانی بارودۆخ یان کزبوونی بەرژەوەندی، بە خێرایی دەکشێتەوە و دەتوێتەوە.",
+          "دووڕوویی لە عەشقدا یەکێکە لە قورسترین ئەو شتانەی دڵ بتوانێت بیبینێت، چونکە ئەو کەسەی ماسک لەبەر دەکات، لە کاتێکدا لە ڕووناکیی قسە و گرنگیپێدانی کاتیدا دەردەکەوێت، لە پشتەوەی ئەو ماسکەوە هەستەکان دەکاتە کاڵایەک بۆ کات بەسەربردن یان بۆ پڕکردنەوەی بۆشاییەکانی خۆی. سێبەری عەشق لێرەدا پەردە لەسەر ئەو جیاوازییە گەورەیە لادەبات کە لە نێوان «وتن» و «بوون»دا هەیە؛ هەندێک کەس زۆر بە جوانی باسی عەشق دەکەن، بەڵام لە کاتی تاقیکردنەوە و سەختیدا، هیچ ڕەگێکی ڕاستەقینەیان لە ناو دڵدا نییە تا بەرگەی گۆڕانکارییەکان بگرێت.",
+          "ئەوەی لە ناو ئەم سێبەرە درۆینانەدا جێ دەهێڵدرێت، تەنها نائومێدییەکی کاتی نییە، بەڵکو جۆرێک لە هۆشیاریی ئازاراوییە کە دڵ فێر دەکات چیتر هەر وشەیەک بە ڕاستی وەرنەگرێت و هەر گرنگیپێدانێک بە نیشانەی مانەوەی هەمیشەیی نەزانێت. کاتێک ماسکەکان یەک لە دوای یەک دەکەون، سێبەری عەشق ڕووخساری ڕاستەقینەی هەستەکان دەردەخات و نیشان دەدات کە عەشقی ڕاستەقینە پێویستی بە نمایش و دووڕوویی نییە، چونکە لە ناو بێدەنگی و کرداردا خۆی دەسەلمێنێت."
+        ]
+      ];
+
+      const deepEpisodes = [
+        {
+          p1: "لە ژێر سێبەری عەشقدا، مرۆڤ زۆر جار دەبینێت کە هەندێک ڕووخسار چەند بە ئاسانی دەگۆڕێن کاتێک بارودۆخەکان لە بەرژەوەندی ئەوان نامێنن. ئەو کەسەی دوێنێ بە هەزاران دەربڕینی سۆز و گرنگیپێدان خۆی دەنواند و دڵی بە وشەی شیرین پڕ دەکرد، ئەمڕۆ لە کاتی یەکەم پرسیاری جدی یان یەکەم کۆسپدا بە بێدەنگییەکی سارد پاشەکشە دەکات، وەک ئەوەی هیچ کات لەو ڕێگایەدا نەبووبێت. ئەم دووڕووییە لە عەشقدا لە هەموو برینێکی تر قووڵتر دەچێتە ناو ڕۆحەوە، چونکە لێدانەکەی لەو شوێنەوە دێت کە دڵ پێی وابوو پەناگای خۆیەتی.",
+          p2: "لە بەرامبەر ئەم نمایشە درۆینانەدا، عەشقی ڕاستەقینەی پیاو شێوازێکی تەواو جیاوازی هەیە؛ پیاوێک کە بە ڕاستی عاشق دەبێت، عەشقەکەی لە ناو هاوار و شانازیی ڕواڵەتیدا ناشارێتەوە و لە کاتی سەختیشدا خۆی لە بەرپرسیارێتی نادزێتەوە. عەشقی ڕاستەقینەی پیاو لەو سەبر و هێمنییەدا دەردەکەوێت کە کاتێک هەموو شتێک لە دەوروبەر دەشڵەژێت، ئەو وەک بنەمایەکی جێگیر دەمێنێتەوە و بە کردار نیشانی دەدات کە ئەوەی لە دڵیدایە کاتی و بێ بنەما نییە.",
+          p3: "لە یەکێک لەو چیرۆک و دیمەنانەی ژیاندا کە بە بێدەنگی تێدەپەڕن، پیاوێک بۆ ماوەیەکی زۆر لەسەر هەمان بەڵێن و هەمان هەست مایەوە، لە کاتێکدا ئەوانەی دەوری دەدان بە پێی کات و بەرژەوەندی ڕەنگی خۆیان دەگۆڕی؛ ئەو تێگەیشت کە سێبەرەکانی عەشق هەرچەندە درێژ و تاریک بن، ناتوانن ئەو ڕاستییە بسڕنەوە کە دڵێکی ڕاستگۆ کاتێک شتێکی بە ڕاستی ویست، تەنانەت لە نێوان سەد ماسکی درۆینیشدا ڕێگای خۆی دەناسێتەوە."
+        },
+        {
+          p1: "زۆر جار مرۆڤ لە ناو سێبەری عەشقدا دەبینێت کە ئەوەی زۆرترین بانگەشەی وەفا و دڵسۆزی دەکات، لە یەکەم تاقیکردنەوەی ڕاستەقینەدا یەکەمین کەسە کە ماسکەکەی فڕێ دەدات. دووڕوویی لە پەیوەندییەکاندا وەک تەمێکی چڕ وایە کە لە یەکەمدا ڕێگاکە ڕووناک نیشان دەدات، بەڵام کاتێک هەنگاوی زیاتر دەنێیت، دەبینیت هیچ هێڵێکی جێگیر لە ژێر پێدا نییە. ئەوانەی بە دووڕوویی لە ژێر سێبەری عەشقدا دەژین، هەمیشە چاوەڕێی ساتێکن تا بزانن چۆن دەتوانن زۆرترین سوود وەربگرن و کەمترین قورسایی هەڵبگرن.",
+          p2: "بە پێچەوانەی ئەم ڕەفتارەوە، عەشقی ڕاستەقینەی پیاو کاتێک دەردەکەوێت کە پیاوەکە لە بێدەنگی و دووریدا لە یادەوەری و هەستەکانی خۆی هەڵنایەت، و بەبێ چاوەڕوانیی ستایش یان پاداشت، پارێزگاری لەو هەستە دەکات کە لە دڵیدا چەسپاوە. عەشقی ڕاستەقینەی پیاو پڕە لە ڕێز، پاراستن، و مانەوەیەکی بێ دەنگ لەو کاتانەی کەسانی تر بە پاساوی جۆراوجۆر دەڕۆن؛ ئەو کاتەی تێدەگەیشت کە عەشق لای ئەو تەنها هەستێکی تێپەڕ نییە، بەڵکو هەڵوێستێکی ژیانە.",
+          p3: "لە گێڕانەوەی ئەو ڕۆژانەی لە نێوان دووڕوویی و ڕاستگۆییدا تێدەپەڕن، مرۆڤ فێر دەبێت کە هەر کەسێک ناتوانێت هەمان ئەو قورساییەی هەڵبگرێت کە دڵێکی قووڵ هەڵیگرتووە. سێبەری عەشق لێرەدا وەک تاقیکردنەوەیەکی بێدەنگ کار دەکات: هەندێک کەس لە سێبەرەکەدا دەتوێنەوە و ون دەبن، و هەندێکی تر لە ناو هەمان سێبەردا ڕەگێکی قووڵتر و ڕاستەقینەتر دادەکوتن."
+        },
+        {
+          p1: "ماسکەکانی ژێر سێبەری عەشق زۆر جار بە زمانی میهرەبانی دەدوێن، بەڵام لە ناوەڕۆکدا خاڵین لەو ڕاستگۆییەی کە عەشق پێویستی پێیەتی. مرۆڤ کاتێک لەگەڵ کەسێکی دووڕوودا دەکەوێتە ناو پەیوەندییەکەوە، بۆ ماوەیەک وا هەست دەکات هەموو شتێک لە شوێنی خۆیدایە، تا ئەو کاتەی دەبینێت کە هەر کاتێک بارودۆخێک پێویستی بە بوون و پاڵپشتی هەبێت، ئەو دەنگە گەرمانەی جاران یان بێدەنگ دەبن یان دەگۆڕێن بۆ بیانوو و پاساوی دوور. ئەمە یەکێکە لەو ڕاستییە تاڵانەی کە سێبەری عەشق زۆر بە ڕوونی پیشانی دەدات.",
+          p2: "لە بەرامبەر ئەم هەموو گۆڕانکارییە ڕووکەشەدا، عەشقی ڕاستەقینەی پیاو وەک درەختێکی کۆن و ڕەگداکوتاو لە ناو زەوی دەمێنێتەوە کە با و باران تەنها لقەکانی دەجوڵێنن، بەڵام بنەماکەی نالەرزێنن. پیاوێک کە بە ڕاستی عاشق بێت، کاتێک هەست دەکات ئەوەی لە دڵیدایە ڕاستەقینەیە، لە جیاتی خۆشاردنەوە لە پشت ماسک و دووڕوویی، بە ڕاشکاوی و بە هێمنی لەگەڵ هەستەکەیدا دەوەستێت و بە کردار مانای پابەندبوون نیشان دەدات.",
+          p3: "لە یەکێک لەو دیمەنانەی کە لە یادەوەریی مرۆڤدا دەمێننەوە، کاتێک هەموو درۆ و نمایشەکان کۆتایی دێت و تەنها ڕاستیی هەستەکان لە گۆڕەپانەکەدا دەمێننەوە، دەبینیت کە ئەوەی بە ڕاستی لەگەڵت ماوەتەوە، هەمان ئەو کەسەیە کە هیچ کات پێویستی بە ماسک نەبووە بۆ ئەوەی بڵێت چۆن هەست دەکات؛ سێبەری عەشق لێرەدا ڕێگای خۆی لە ناو ڕاستگۆییدا دەدۆزێتەوە."
+        },
+        {
+          p1: "دووڕوویی مرۆڤەکان لە ژێر سێبەری عەشقدا زۆر جار خۆی لە پشت نیگای پڕ لە بەڵێن و وشەی ناسکەوە دەشارێتەوە، بەڵام کاتێک کات دەڕوات و ڕاستییەکان دەردەکەون، دەبینیت کە ئەو وشە جوان و بریقەدارانە تەنها بۆ ئەوە بوون سەرنج ڕابکێشن، نەک بۆ ئەوەی بناغەیەک دروست بکەن. مرۆڤی دووڕوو لە عەشقدا زۆر خێرا دەگۆڕێت؛ لەگەڵ هەر شەپۆلێکی نوێی ژیاندا هەستێکی نوێ دەردەبڕێت و بە ئاسانی ئەو شتانە لە بیر دەکات کە دوێنێ بە پیرۆز و هەمیشەیی ناوی دەبردن.",
+          p2: "عەشقی ڕاستەقینەی پیاو لەم خاڵەدا بە تەواوی لەم جۆرە هەڵسوکەوتانە جیا دەبێتەوە؛ چونکە پیاوی ڕاستەقینە کاتێک لە ناو دڵیدا شتێک جێگیر دەبێت، بە ئاسانی نایگۆڕێت و بە وشەی بێ بنەما یاری بە هەستەکان ناکات. عەشقی ڕاستەقینەی پیاو لەو قووڵاییەدایە کە تێدەگات عەشق تەنها کاتێک بەسەربردنی خۆش نییە، بەڵکو هاوبەشیکردنی بێدەنگی، خەم، چاوەڕوانی، و بەرگەگرتنی قورساییەکانی ژیانە پێکەوە.",
+          p3: "لە گێڕانەوەی ئەو ساتانەی کە دڵ لە نێوان فێڵی دووڕووەکان و ڕاستگۆیی دڵە پاکەکاندا تێدەپەڕێت، سێبەری عەشق وەک ئەوەیە پەردەیەکی تر لابدات و نیشان بدات کە هەرچەندە ماسکەکان زۆر بن و سێبەرەکان تاریک بن، هێشتا عەشقی ڕاستەقینە لە ناو دڵێکی پاک و پیاوێکی ڕاستگۆدا دەتوانێت وەک چرایک بمێنێتەوە."
+        }
+      ];
+
+      function firstSentence(text) {
+        const match = text.match(/^.+?[۔.]/);
+        return match ? match[0] : text;
+      }
+
+      for (let c = 0; c < customOpeningPages.length; c++) {
+        const pNum = c + 1;
+        pages.push({
+          toc: "لاپەڕەی " + pNum,
+          label: "لاپەڕەی " + pNum + " لە ١١٤",
+          title: "سێبەری عەشق",
+          paragraphs: customOpeningPages[c]
+        });
+      }
+
+      for (let n = 5; n <= 114; n++) {
+        const epA = deepEpisodes[(n - 5) % deepEpisodes.length];
+        const epB = deepEpisodes[(n - 4) % deepEpisodes.length];
+        const epC = deepEpisodes[(n - 3) % deepEpisodes.length];
+
+        const para1 = epA.p1 + " " + firstSentence(epB.p2);
+        const para2 = epB.p2 + " " + firstSentence(epC.p1);
+        const para3 = epC.p3;
+
+        pages.push({
+          toc: "لاپەڕەی " + n,
+          label: "لاپەڕەی " + n + " لە ١١٤",
+          title: "سێبەری عەشق",
+          paragraphs: [para1, para2, para3]
+        });
+      }
+
+      pages.push({
+        toc: "سات و کاتی دەرچوون",
+        label: "سات و کاتی دەرچوون",
+        title: "سێبەری عەشق",
+        isRelease: true,
+        paragraphs: [
+          "دوای تەواوبوونی ئەم گەشتە درێژ و بەردەوامە بە درێژایی لاپەڕەکانی کتێبی <strong>سێبەری عەشق</strong>، ئەم بەشە سات و کاتی بڵاوبوونەوەی پڕۆژەی <strong>GARAN-BOOK</strong> تۆمار دەکات."
+        ]
+      });
+
+      let currentIndex = 0;
+      let fontSizeRem = 1.15;
+      let prefaceOpacity = 92;
+      let isFlipping = false;
+      let musicOn = false;
+
+      const coverTemplate = document.getElementById("book-cover-template");
+      const bgCoverLayer = document.getElementById("bg-cover-layer");
+      const bgCoverSvg = coverTemplate.cloneNode(true);
+      bgCoverSvg.removeAttribute("id");
+      bgCoverSvg.removeAttribute("style");
+      bgCoverSvg.classList.add("bg-cover-art");
+      bgCoverLayer.appendChild(bgCoverSvg);
+
+      const tocContainer = document.getElementById("toc");
+      const pageContentEl = document.getElementById("page-content");
+      const runningTitleEl = document.getElementById("running-title");
+      const pageNumEl = document.getElementById("page-num");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const modeBtn = document.getElementById("mode-toggle");
+      const themeBtn = document.getElementById("theme-toggle");
+      const incBtn = document.getElementById("font-inc");
+      const decBtn = document.getElementById("font-dec");
+      const blurSlider = document.getElementById("blur-slider");
+      const blurVal = document.getElementById("blur-val");
+      const opacitySlider = document.getElementById("opacity-slider");
+      const opacityVal = document.getElementById("opacity-val");
+      const bgToggleBtn = document.getElementById("bg-toggle");
+      const bookFrame = document.getElementById("book-frame");
+      const turnContent = document.getElementById("page-turn-content");
+      const musicToggleBtn = document.getElementById("music-toggle");
+      const ytHolder = document.getElementById("yt-holder");
+      const ytFrame = document.getElementById("yt-frame");
+
+      function setMusicState(enable) {
+        musicOn = enable;
+        if (musicOn) {
+          ytFrame.src = "https://www.youtube.com/embed/Aal8thl0RK4?autoplay=1&loop=1&playlist=Aal8thl0RK4";
+          ytHolder.classList.add("visible");
+          musicToggleBtn.textContent = "موزیک: وەستاندن";
+          musicToggleBtn.classList.add("music-active");
+        } else {
+          ytFrame.src = "";
+          ytHolder.classList.remove("visible");
+          musicToggleBtn.textContent = "موزیک: کارپێکردن";
+          musicToggleBtn.classList.remove("music-active");
+        }
+      }
+
+      musicToggleBtn.onclick = function () {
+        setMusicState(!musicOn);
+      };
+
+      for (let i = 0; i < pages.length; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = i === 0 ? "toc-item active" : "toc-item";
+        btn.textContent = pages[i].toc;
+        btn.onclick = function () {
+          goToPage(i);
+        };
+        tocContainer.appendChild(btn);
+      }
+
+      const tocButtons = document.querySelectorAll(".toc-item");
+
+      function applyBlur(px) {
+        const clamped = Math.min(28, Math.max(0, Number(px)));
+        blurSlider.value = String(clamped);
+        blurVal.textContent = clamped + "px";
+        document.documentElement.style.setProperty("--bg-blur", clamped + "px");
+        try {
+          localStorage.setItem(STORAGE_KEYS.blur, String(clamped));
+        } catch (e) {}
+      }
+
+      function applyOpacity(percent) {
+        const clamped = Math.min(95, Math.max(10, Number(percent)));
+        opacitySlider.value = String(clamped);
+        opacityVal.textContent = clamped + "%";
+        document.documentElement.style.setProperty("--bg-opacity", String(clamped / 100));
+        try {
+          localStorage.setItem(STORAGE_KEYS.opacity, String(clamped));
+        } catch (e) {}
+      }
+
+      function applyPrefaceOpacity(percent) {
+        const clamped = Math.min(100, Math.max(15, Number(percent)));
+        prefaceOpacity = clamped;
+        document.documentElement.style.setProperty("--preface-cover-opacity", String(clamped / 100));
+        const slider = document.getElementById("preface-opacity-slider");
+        const val = document.getElementById("preface-opacity-val");
+        if (slider) slider.value = String(clamped);
+        if (val) val.textContent = clamped + "%";
+        try {
+          localStorage.setItem(STORAGE_KEYS.prefaceOpacity, String(clamped));
+        } catch (e) {}
+      }
+
+      function setBgVisible(visible) {
+        bgCoverLayer.classList.toggle("hidden", !visible);
+        bgToggleBtn.textContent = visible ? "شاردنەوەی بەرگ" : "پیشاندانی بەرگ";
+        try {
+          localStorage.setItem(STORAGE_KEYS.bgVisible, visible ? "1" : "0");
+        } catch (e) {}
+      }
+
+      function updateModeButtonLabel() {
+        const isLight = document.body.classList.contains("light-mode");
+        modeBtn.textContent = isLight ? "دۆخی تاریک" : "دۆخی ڕووناک";
+      }
+
+      function setLightMode(enableLight) {
+        if (enableLight) {
+          document.body.classList.remove("alt-theme");
+          document.body.classList.add("light-mode");
+        } else {
+          document.body.classList.remove("light-mode");
+        }
+        updateModeButtonLabel();
+        try {
+          localStorage.setItem(STORAGE_KEYS.mode, enableLight ? "light" : "dark");
+        } catch (e) {}
+      }
+
+      function applyFontSize(rem) {
+        fontSizeRem = Math.min(1.65, Math.max(0.9, +rem.toFixed(2)));
+        document.documentElement.style.setProperty("--font-size", fontSizeRem + "rem");
+        try {
+          localStorage.setItem(STORAGE_KEYS.fontSize, String(fontSizeRem));
+        } catch (e) {}
+      }
+
+      function renderPage(index) {
+        const pg = pages[index];
+        let html = '<h2 class="chapter-title">' + pg.title + '</h2><div class="chapter-body">';
+        for (let j = 0; j < pg.paragraphs.length; j++) {
+          html += "<p>" + pg.paragraphs[j] + "</p>";
+        }
+
+        if (pg.isPreface) {
+          const prefaceSvg = coverTemplate.cloneNode(true);
+          prefaceSvg.removeAttribute("id");
+          prefaceSvg.removeAttribute("style");
+          prefaceSvg.classList.add("preface-cover-svg");
+
+          const card = document.createElement("div");
+          card.className = "preface-cover-card";
+
+          const frame = document.createElement("div");
+          frame.className = "preface-cover-frame";
+          frame.appendChild(prefaceSvg);
+
+          const controls = document.createElement("div");
+          controls.className = "preface-cover-controls";
+          controls.innerHTML =
+            '<label for="preface-opacity-slider">کاڵبوونەوەی وێنە:</label>' +
+            '<input id="preface-opacity-slider" type="range" min="15" max="100" step="5" value="' + prefaceOpacity + '" />' +
+            '<span id="preface-opacity-val">' + prefaceOpacity + '%</span>';
+
+          card.appendChild(frame);
+          card.appendChild(controls);
+
+          pageContentEl.innerHTML = html;
+          pageContentEl.querySelector(".chapter-body").appendChild(card);
+
+          if (pg.author) {
+            const authorP = document.createElement("p");
+            authorP.className = "author-line";
+            authorP.textContent = pg.author;
+            pageContentEl.querySelector(".chapter-body").appendChild(authorP);
+          }
+
+          const pSlider = document.getElementById("preface-opacity-slider");
+          pSlider.oninput = function () {
+            applyPrefaceOpacity(pSlider.value);
+          };
+          applyPrefaceOpacity(prefaceOpacity);
+        } else {
+          if (pg.isRelease) {
+            html +=
+              '<div class="release-box">' +
+                '<p class="release-row"><strong>ڕێکەوتی دەرچوون:</strong> ١٢ی کانوونی یەکەمی ٢٠٢٦ (December 12, 2026)</p>' +
+                '<p class="release-row"><strong>کاتی دەرچوون:</strong> وەرزی زستان — ساتی کۆتاییهاتنی گەڕان و دەستپێکی ڕوونبوونەوە</p>' +
+                '<p class="release-row"><strong>دۆخی بڵاوبوونەوە:</strong> چاپی دیجیتاڵی — بەردەوام لە نوێبوونەوە و قووڵبوونەوەدا</p>' +
+              '</div>';
+          }
+          html += "</div>";
+          pageContentEl.innerHTML = html;
+        }
+
+        runningTitleEl.textContent = pg.title;
+        pageNumEl.textContent = pg.label;
+      }
+
+      function applyActiveState(index) {
+        for (let k = 0; k < tocButtons.length; k++) {
+          tocButtons[k].className = k === index ? "toc-item active" : "toc-item";
+        }
+        if (tocButtons[index]) {
+          tocButtons[index].scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === pages.length - 1;
+      }
+
+      function goToPage(index) {
+        if (index < 0 || index >= pages.length || isFlipping) return;
+        if (index === currentIndex) return;
+
+        isFlipping = true;
+        const dirClass = index > currentIndex ? "flip-next" : "flip-prev";
+        const textOutClass = index > currentIndex ? "turning-out-next" : "turning-out-prev";
+
+        bookFrame.classList.add(dirClass);
+        turnContent.classList.add(textOutClass);
+
+        setTimeout(function () {
+          currentIndex = index;
+          renderPage(currentIndex);
+          applyActiveState(currentIndex);
+          turnContent.classList.remove("turning-out-next", "turning-out-prev");
+          bookFrame.classList.remove("flip-next", "flip-prev");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          isFlipping = false;
+        }, 280);
+      }
+
+      blurSlider.oninput = function () {
+        applyBlur(blurSlider.value);
+      };
+
+      opacitySlider.oninput = function () {
+        applyOpacity(opacitySlider.value);
+      };
+
+      bgToggleBtn.onclick = function () {
+        const currentlyVisible = !bgCoverLayer.classList.contains("hidden");
+        setBgVisible(!currentlyVisible);
+      };
+
+      modeBtn.onclick = function () {
+        const isCurrentlyLight = document.body.classList.contains("light-mode");
+        setLightMode(!isCurrentlyLight);
+      };
+
+      prevBtn.onclick = function () {
+        if (currentIndex > 0) goToPage(currentIndex - 1);
+      };
+
+      nextBtn.onclick = function () {
+        if (currentIndex < pages.length - 1) goToPage(currentIndex + 1);
+      };
+
+      incBtn.onclick = function () {
+        applyFontSize(fontSizeRem + 0.08);
+      };
+
+      decBtn.onclick = function () {
+        applyFontSize(fontSizeRem - 0.08);
+      };
+
+      themeBtn.onclick = function () {
+        document.body.classList.remove("light-mode");
+        updateModeButtonLabel();
+        document.body.classList.toggle("alt-theme");
+        try {
+          localStorage.setItem(STORAGE_KEYS.mode, "dark");
+        } catch (e) {}
+      };
+
+      try {
+        const savedMode = localStorage.getItem(STORAGE_KEYS.mode);
+        if (savedMode === "light") {
+          setLightMode(true);
+        } else {
+          updateModeButtonLabel();
+        }
+        const savedFont = parseFloat(localStorage.getItem(STORAGE_KEYS.fontSize));
+        if (!Number.isNaN(savedFont)) {
+          applyFontSize(savedFont);
+        }
+        const savedBlur = parseFloat(localStorage.getItem(STORAGE_KEYS.blur));
+        if (!Number.isNaN(savedBlur)) {
+          applyBlur(savedBlur);
+        }
+        const savedOpacity = parseFloat(localStorage.getItem(STORAGE_KEYS.opacity));
+        if (!Number.isNaN(savedOpacity)) {
+          applyOpacity(savedOpacity);
+        }
+        const savedPrefaceOpacity = parseFloat(localStorage.getItem(STORAGE_KEYS.prefaceOpacity));
+        if (!Number.isNaN(savedPrefaceOpacity)) {
+          prefaceOpacity = Math.min(100, Math.max(15, savedPrefaceOpacity));
+          document.documentElement.style.setProperty("--preface-cover-opacity", String(prefaceOpacity / 100));
+        }
+        const savedBgVisible = localStorage.getItem(STORAGE_KEYS.bgVisible);
+        if (savedBgVisible === "0") {
+          setBgVisible(false);
+        }
+      } catch (e) {
+        updateModeButtonLabel();
+      }
+
+      renderPage(0);
+      applyActiveState(0);
+    })();
+  </script>
+</body>
+</html>
